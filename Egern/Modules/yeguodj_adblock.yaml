@@ -1,0 +1,44 @@
+name: 野果短剧去广告
+description: "野果短剧(yeguodj.com)去广告: 拦截广告接口/追踪/广告SDK与广告图, ssp/config 返回广告关闭的假数据, 网页注入原脚本的 CSS 隐藏与 DOM 清理逻辑。由 userscript「野果短剧网广告过滤」(作者 可莉) 移植。"
+author: 可莉 / 豆包移植
+homepage: https://github.com/luestr/userscripts
+icon: shield.fill
+
+# ===== 网络层拦截(原脚本 @webRequest 部分) =====
+url_rewrites:
+  # 广告请求接口 /api/sdk/ad/*
+  - match: '^https?://[^/]+/api/sdk/ad/'
+    location: http://reject/
+  # 广告事件追踪 /api/eventTracking/*
+  - match: '^https?://[^/]+/api/eventTracking/'
+    location: http://reject/
+  # 广告 SDK 脚本 /js/ad-sdk-*.js
+  - match: '^https?://[^/]+/js/ad-sdk-[^/?#]+\.js'
+    location: http://reject/
+  # 广告图 pic.vojggi.cn/hc237/*
+  - match: '^https?://pic\.vojggi\.cn/hc237/'
+    location: http://reject/
+
+# ===== ssp/config 假响应: 告诉页面广告已关闭(原脚本对该接口返回 enabled:false) =====
+map_locals:
+  - match: '^https?://[^/]+/api(\.php)?/api/ssp/config'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"code":200,"message":"ok","data":{"enabled":false,"reason":"adblock"}}'
+
+# ===== 页面层: 把原脚本的 CSS 隐藏 + DOM 清理注入网页 HTML =====
+scriptings:
+  - http_response:
+      name: 野果短剧网页净化
+      match: '^https?://(www\.)?yeguodj\.com/'
+      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/yeguodj_adblock.js'
+      body_required: true
+      max_size: 5242880
+      timeout: 10
+
+mitm:
+  hostnames:
+    - yeguodj.com
+    - '*.yeguodj.com'
+    - pic.vojggi.cn
