@@ -1,0 +1,82 @@
+name: 彩云天气净化[墨鱼版]
+description: '由墨鱼(ddgksf2013) Quantumult X 重写 V1.0.8 (上游更新 2024-09-27) 转换为 Egern 原生格式, 替代已失效的 script.hub 转换链接。原址: https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/CaiYunAds.conf'
+author: '@ddgksf2013 / 豆包转换'
+homepage: https://github.com/ddgksf2013/Rewrite
+icon: shield.fill
+url_rewrites:
+- match: ^https?:\/\/ad\.cyapi\.cn\/v\d
+  location: http://reject-200/
+scriptings:
+- http_response:
+    name: 伪装VIP解锁48小时降水[需登录][新验证接口][需旧版≤ 7.20.2]
+    match: ^https?:\/\/biz\.cyapi\.cn\/api\/v\d\/user_detail
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 伪装VIP解锁48小时降水[需登录][需旧版≤ 7.20.2]
+    match: ^https?:\/\/biz\.cyapi\.cn\/v\d\/user
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 图层推广
+    match: ^https?:\/\/wrapper\.cyapi\.cn\/v\d\/activity
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 活动推广
+    match: ^https?:\/\/api\.caiyunapp\.com\/v\d\/activity
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 首页顶部推广
+    match: ^https?:\/\/starplucker\.cyapi\.cn\/v\d/operation/homefeatures
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: SVIP提醒推广
+    match: ^https?:\/\/starplucker\.cyapi\.cn\/v\d/notification/message_center
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 雨季特惠提醒
+    match: ^https?:\/\/starplucker\.cyapi\.cn\/v\d/config/cypage
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 发现页信息流推荐
+    match: ^https?:\/\/starplucker\.cyapi\.cn\/v\d/operation/feeds
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 发现页banners
+    match: ^https?:\/\/starplucker\.cyapi\.cn\/v\d/operation/banners
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 发现页中间部分
+    match: ^https?:\/\/starplucker\.cyapi\.cn\/v\d/operation/features
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 发现页活动
+    match: ^https?:\/\/starplucker\.cyapi\.cn\/v\d/campaigns
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js
+    body_required: true
+    timeout: 10
+mitm:
+  hostnames:
+    includes:
+    - wrapper.cyapi.cn
+    - api.caiyunapp.com
+    - starplucker.cyapi.cn
+    - ad.cyapi.cn

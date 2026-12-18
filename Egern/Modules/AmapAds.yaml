@@ -1,0 +1,111 @@
+name: 高德地图净化[墨鱼版]
+description: '由墨鱼(ddgksf2013) Quantumult X 重写 V1.0.28 (上游更新 2025-12-06) 转换为 Egern 原生格式, 替代已失效的 script.hub 转换链接。原址: https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/AmapAds.conf'
+author: '@ddgksf2013 / 豆包转换'
+homepage: https://github.com/ddgksf2013/Rewrite
+icon: shield.fill
+rules:
+- domain_suffix:
+    match: optimus-ads.amap.com
+    policy: DIRECT
+url_rewrites:
+- match: ^https?:\/\/.*\.amap\.com\/ws\/aos\/alimama\/splash_screen
+  location: http://reject-200/
+- match: ^https?:\/\/.*\.amap\.com\/ws\/boss\/order_web\/\w{8}_information
+  location: http://reject-200/
+- match: ^https?:\/\/.*\.amap\.com\/ws\/asa\/ads_attribution
+  location: http://reject/
+map_locals:
+- match: ^https?:\/\/.*\.amap\.com\/v\d\/ai_rec\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/card-service-route-plan\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/.*\.amap\.com\/ws\/shield\/scene\/recommend
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/.*\.amap\.com\/uploadimg\/\w+\.gif
+  status_code: 200
+  headers:
+    Content-Type: image/gif
+  body: ''
+- match: ^https?:\/\/.*\.amap\.com\/ws\/valueadded\/weather
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+scriptings:
+- http_response:
+    name: 高德地图_amdc处理
+    match: ^http:\/\/amdc\.m\.taobao\.com
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 高德地图_底部tab栏角标
+    match: ^https?:\/\/.*\.amap\.com\/ws\/message\/notice\/list
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 高德地图_首页右中广告
+    match: ^https?:\/\/.*\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 高德地图_附近页面
+    match: ^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/nearbyrec_smart
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 高德地图_打车页面处理
+    match: ^https?:\/\/.*\.amap\.com\/ws\/promotion-web\/resource
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 高德地图_首页底部处理
+    match: ^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/main-page
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 高德地图_开屏广告
+    match: ^https?:\/\/.*\.amap\.com\/ws\/valueadded\/alimama\/splash_screen
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 高德地图_首页顶部推广
+    match: ^https?:\/\/.*\.amap\.com\/ws\/msgbox\/pull
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 高德地图_我的页面
+    match: ^https?:\/\/.*\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaas
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 高德地图_搜索框热词
+    match: ^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/new_hotword
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+    body_required: true
+    timeout: 10
+mitm:
+  hostnames:
+    includes:
+    - m5.amap.com
+    - m5-zb.amap.com
+    - center.amap.com
+    - amap-aos-info-nogw.amap.com
+    - ai.amap.com

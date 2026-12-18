@@ -1,0 +1,17 @@
+name: 微信解封链接[墨鱼版]
+description: '由墨鱼(ddgksf2013) Quantumult X 重写  (上游更新 ) 转换为 Egern 原生格式, 替代已失效的 script.hub 转换链接。原址: '
+author: '@ddgksf2013 / 豆包转换'
+homepage: https://github.com/ddgksf2013/Rewrite
+icon: shield.fill
+scriptings:
+- http_response:
+    name: script-1
+    match: ^https\:\/\/(weixin110\.qq|security.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weixin110.js
+    body_required: true
+    timeout: 10
+mitm:
+  hostnames:
+    includes:
+    - weixin110.qq.com
+    - security.wechat.com

@@ -1,0 +1,240 @@
+name: 微博&微博国际版净化[墨鱼版]
+description: '由墨鱼(ddgksf2013) Quantumult X 重写 V2.0.114 (上游更新 2025-09-16) 转换为 Egern 原生格式, 替代已失效的 script.hub 转换链接。原址: https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/WeiboAds.conf'
+author: '@ddgksf2013 / 豆包转换'
+homepage: https://github.com/ddgksf2013/Rewrite
+icon: shield.fill
+rules:
+- domain:
+    match: sdkapp.uve.weibo.com
+    policy: DIRECT
+- domain:
+    match: adstrategy.biz.weibo.com
+    policy: REJECT
+- domain_suffix:
+    match: api.touch-moblie.com
+    policy: REJECT
+url_rewrites:
+- match: ^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_positive
+  location: http://reject-200/
+- match: ^https?:\/\/api\.weibo\.cn\/\d\/push\/info
+  location: http://reject-200/
+- match: ^https?:\/\/api\.weibo\.cn\/.*\/media_homelist
+  location: http://reject-200/
+- match: ^https?:\/\/api\.weibo\.cn\/.*finder\/searchbarchange
+  location: http://reject-200/
+- match: ^https?:\/\/boot.*weibo\.com\/v\d\/ad\/realtime
+  location: http://reject-200/
+- match: ^https?:\/\/(preload-click|preload-impression)\.uve\.weibo\.com\/(interface\/wbpullad\/wbpullad_click\.php|wbapplua\/get_wbpullad_log\.lua)
+  location: http://reject/
+- match: ^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkconfig\.php
+  location: http://reject/
+map_locals:
+- match: ^https?:\/\/api\.weibo\.cn\/.*account\/recommend_interesttags
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.weibo\.cn\/\d\/ad\/preload
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.weibo\.cn\/\d\/profile\/recommend_popuser
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.weibo\.cn\/.*discovery_home_bottom_getdotinfo
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d/push/daily
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/hot\/hours_spotlight
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.weibo\.cn\/\d\/cardlist\?v_f=.*Weibo_intl
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php\?a=hot_search_users
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/ad\/weibointl\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+body_rewrites:
+- response_jq:
+    match: ^https?:\/\/api\.weibo\.cn\/\d\/ug\/checkin\/stream
+    filter: .items |= map(select(.category != "card"))
+scriptings:
+- http_response:
+    name: 微博_详情页及评论区
+    match: ^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_detail
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博_首页顶部homeExtend
+    match: ^https?:\/\/api\.weibo\.cn\/\d\/groups\/allgroups\/v\d
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博_开屏广告预加载处理
+    match: ^https?:\/\/boot.*weibo\.com\/v\d\/ad\/preload
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博_未登陆状态下首页信息流处理
+    match: ^https?:\/\/api\.weibo\.cn\/\d\/\w{5}\/(statuses_unread_hot_timeline|timeline)
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博_视频信息处理
+    match: ^https?:\/\/api\.weibo\.cn\/\d\/video\/tiny_stream_mid_detail
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博_屏蔽发现页面搜索框热词
+    match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/\w{5}\/cardlist
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博_自定义tab皮肤
+    match: ^https://api.weibo.cn/2/!/client/light_skin
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博_非会员设置tab皮肤
+    match: ^https://new.vip.weibo.cn/littleskin/preview
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博_去广告以及去除各部分推广模块
+    match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/(searchall|page\?|0flowpage)
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博&微博国际版净化[墨鱼版]-10
+    match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/statuses/(unread_)?friends(/|_)timeline
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博&微博国际版净化[墨鱼版]-11
+    match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/groups/timeline
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博&微博国际版净化[墨鱼版]-12
+    match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/statuses/(container_timeline|unread_hot_timeline|extend|video_mixtimeline|unread_topic_timeline)
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博&微博国际版净化[墨鱼版]-13
+    match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/profile/(me|container_timeline)
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博&微博国际版净化[墨鱼版]-14
+    match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/video/(community_tab|remind_info|tiny_stream_video_list)
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博&微博国际版净化[墨鱼版]-15
+    match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/search/(finder|container_timeline|container_discover)
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博&微博国际版净化[墨鱼版]-16
+    match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/(checkin/show|\!/live/media_homelist|container/get_item)
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博&微博国际版净化[墨鱼版]-17
+    match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/cardlist
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博国际版_帖子下方广告banner
+    match: ^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=open_app
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博国际版_屏蔽searching_info
+    match: ^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*a=get_searching_info
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_search_info.json
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博国际版_屏蔽search_topic
+    match: ^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*feed&a=search_topic
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_search_topic.json
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博国际版_屏蔽开屏广告
+    match: ^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*get_coopen_ads
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博国际版_屏蔽sdkad
+    match: ^https?://(sdk|wb)app\.uve\.weibo\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua)
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博国际版_趋势顶部Card去广告
+    match: ^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*a=trends
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博国际版_屏蔽用户VIP栏
+    match: ^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=user_center
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 微博国际版_热搜处理
+    match: ^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=search_topic
+    script_url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js
+    body_required: true
+    timeout: 10
+mitm:
+  hostnames:
+    includes:
+    - api.weibo.*
+    - '*.api.weibo.*'
+    - mapi.weibo.*
+    - '*.uve.weibo.com'
+    - new.vip.weibo.cn
+    - boot.biz.weibo.com
