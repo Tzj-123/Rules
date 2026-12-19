@@ -1,0 +1,31 @@
+name: 拼多多打卡（自动获取 CK）
+description: '由 ZenmoFeiShi 的 Quantumult X 重写转换: 打开拼多多自动抓 CK, 每天 8:18 自动打卡。需开启 MITM 并信任证书; 首次使用先打开拼多多 App 逛一下抓到 CK, 之后不用管。原址: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet'
+author: 'TG@ZenMoFiShi / 豆包转换'
+homepage: https://github.com/ZenmoFeiShi/Qx
+icon: calendar.badge.checkmark
+scriptings:
+  - http_request:
+      name: 拼多多抓 CK（m.pinduoduo.net）
+      match: '^https://m\.pinduoduo\.net/'
+      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/pdddk_egern.js'
+      timeout: 30
+  - http_request:
+      name: 拼多多抓 CK（api.pinduoduo.com）
+      match: '^https://api\.pinduoduo\.com/api/'
+      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/pdddk_egern.js'
+      timeout: 30
+  - http_request:
+      name: 拼多多抓 CK（mobile.yangkeduo.com）
+      match: '^https://mobile\.yangkeduo\.com/'
+      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/pdddk_egern.js'
+      timeout: 30
+  - schedule:
+      name: 拼多多打卡
+      cron: '18 8 * * *'
+      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/pdddk_egern.js'
+      timeout: 120
+mitm:
+  hostnames:
+    - m.pinduoduo.net
+    - api.pinduoduo.com
+    - mobile.yangkeduo.com
