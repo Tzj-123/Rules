@@ -7,5 +7,5 @@ scriptings:
   - schedule:
       name: 拼多多打卡
       cron: '18 8 * * *'
-      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/pdddk_egern.js'
+      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/pdddk_egern.js?v=2'
       timeout: 120

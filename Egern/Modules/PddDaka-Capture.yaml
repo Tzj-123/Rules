@@ -7,17 +7,17 @@ scriptings:
   - http_request:
       name: 拼多多抓 CK（m.pinduoduo.net）
       match: '^https://m\.pinduoduo\.net/'
-      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/pdddk_egern.js'
+      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/pdddk_egern.js?v=2'
       timeout: 30
   - http_request:
       name: 拼多多抓 CK（api.pinduoduo.com）
       match: '^https://api\.pinduoduo\.com/api/'
-      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/pdddk_egern.js'
+      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/pdddk_egern.js?v=2'
       timeout: 30
   - http_request:
       name: 拼多多抓 CK（mobile.yangkeduo.com）
       match: '^https://mobile\.yangkeduo\.com/'
-      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/pdddk_egern.js'
+      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/pdddk_egern.js?v=2'
       timeout: 30
 mitm:
   hostnames:
