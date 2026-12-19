@@ -1,0 +1,11 @@
+name: 拼多多打卡·定时打卡
+description: '拼多多打卡的定时任务部分: 每天 8:18 自动打卡, 一直开着不用关。CK 靠另一个模块「拼多多打卡·抓 CK（开关）」抓取, 收到 CK 失效通知时把那个开关打开、进一次拼多多即可。原址: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet'
+author: 'TG@ZenMoFiShi / 豆包转换'
+homepage: https://github.com/ZenmoFeiShi/Qx
+icon: calendar.badge.checkmark
+scriptings:
+  - schedule:
+      name: 拼多多打卡
+      cron: '18 8 * * *'
+      script_url: 'https://raw.githubusercontent.com/Tzj-123/Rules/main/Egern/Scripts/pdddk_egern.js'
+      timeout: 120
