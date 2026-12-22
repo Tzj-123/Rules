@@ -1,0 +1,16 @@
+#!name=一汽大众去开屏广告
+#!desc=拦截一汽大众 App 开屏广告下发接口（content/booth/getBoothList，showPositionCode=VWAPP_ICE/MEB_OPEN_SCREEN_ADS），返回空数据。需开启 MITM 并信任 Loon 证书。
+#!author=Tzj-123
+#!category=去广告
+#!tag=一汽大众,开屏广告
+#!system=iOS,iPadOS
+#!loon_version=3.5.1(978)
+#!date=2026-12-22
+
+[Rewrite]
+# 开屏广告：只匹配开屏广告位，不动首页横幅、浮窗等其他广告位
+# 接口与返回格式参考 fmz200/wool_scripts blockAds 合集中的一汽大众条目（向晚分享），2026-12-22 核对
+response if ${url} ~= /^https?:\/\/oneapp-api\.faw-vw\.com\/content\/booth\/getBoothList\/v1\?.*showPositionCode=VWAPP_(ICE|MEB)_OPEN_SCREEN_ADS/i then response.json.jq(". = { returnStatus: \"SUCCEED\", hasMore: false, data: [] }")
+
+[MITM]
+hostname = oneapp-api.faw-vw.com
