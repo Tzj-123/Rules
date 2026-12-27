@@ -1,0 +1,13 @@
+#!name=酷安首页横幅过滤
+#!desc=去掉酷安首页轮播里的活动横幅（我的2026年度总结），只过滤 indexV8 轮播卡片中标题含年度总结的条目。需开启 MITM 并信任 Loon 证书。
+#!author=Tzj-123
+#!category=去广告
+#!tag=酷安,首页横幅
+#!system=iOS,iPadOS
+#!date=2026-12-27
+
+[Rewrite]
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/indexV8/i then response.json.jq(".data |= map(if .entityTemplate == \"imageCarouselCard_1\" then .entities |= map(select(((.title // \"\") | test(\"年度总结\")) | not)) else . end)")
+
+[MITM]
+hostname = api.coolapk.com
