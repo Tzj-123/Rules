@@ -11,3 +11,6 @@ response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/indexV8/i then re
 
 [MITM]
 hostname = api.coolapk.com
+
+[Rule]
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
