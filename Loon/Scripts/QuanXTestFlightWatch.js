@@ -16,20 +16,21 @@ $httpClient.get(
   function (error, response, data) {
     try {
       if (error || !data) {
-        console.log("[QuanX监测] 请求失败: " + (error || "空响应"));
+        console.log("[圈X监测] 请求失败：" + (error || "空响应"));
         $done();
         return;
       }
       const hasApp = data.indexOf("Quantumult X") !== -1;
       const isFull = data.indexOf("This beta is full") !== -1;
       if (!hasApp) {
-        console.log("[QuanX监测] 页面异常，未找到 Quantumult X，不提醒");
+        console.log("[圈X监测] 页面异常，未找到 Quantumult X，不提醒");
         $done();
         return;
       }
       const state = isFull ? "full" : "open";
       const last = $persistentStore.read(STORE_KEY);
-      console.log("[QuanX监测] 当前状态: " + state + "，上次: " + (last || "无"));
+      const cn = { full: "满员", open: "有空位" };
+      console.log("[圈X监测] 当前状态：" + cn[state] + "，上次：" + (cn[last] || "无记录"));
       if (state === "open" && last !== "open") {
         $notification.post(
           "圈X TestFlight 有空位",
@@ -40,7 +41,7 @@ $httpClient.get(
       }
       $persistentStore.write(state, STORE_KEY);
     } catch (e) {
-      console.log("[QuanX监测] 异常: " + e);
+      console.log("[圈X监测] 异常：" + e);
     }
     $done();
   }
