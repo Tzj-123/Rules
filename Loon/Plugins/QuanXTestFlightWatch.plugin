@@ -1,0 +1,11 @@
+#!name=圈X TestFlight 空位监测
+#!desc=每分钟查一次 Quantumult X TestFlight 加入页，有空位立刻弹窗提醒，点通知跳加入页。加入还得自己在 TestFlight 点，用新号。抢到后关掉或删掉本插件。
+#!author=Tzj-123
+#!category=监测提醒
+#!tag=Quantumult X,TestFlight,空位监测
+#!system=iOS,iPadOS
+#!loon_version=3.5.1(978)
+#!date=2027-01-01
+
+[Script]
+cron "* * * * *" script-path=https://raw.githubusercontent.com/Tzj-123/Rules/main/Loon/Scripts/QuanXTestFlightWatch.js,tag=圈X空位监测,timeout=30,enable=true
