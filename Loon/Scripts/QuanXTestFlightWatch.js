@@ -14,7 +14,7 @@ if (!intervalMin || intervalMin < 1) intervalMin = 1;
 const now = Date.now();
 const lastCheck = parseInt($persistentStore.read(TIME_KEY), 10) || 0;
 const waitMs = intervalMin * 60 * 1000 - (now - lastCheck);
-if (lastCheck && waitMs > 0) {
+if (lastCheck && waitMs > 5000) {
   console.log("[" + APP_NAME + "监测] 未到间隔（每 " + intervalMin + " 分钟查一次），本次跳过，约 " + Math.ceil(waitMs / 60000) + " 分钟后再查");
   $done();
 } else {
