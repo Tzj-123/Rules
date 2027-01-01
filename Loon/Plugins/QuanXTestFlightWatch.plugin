@@ -1,5 +1,5 @@
-#!name=圈X TestFlight 空位监测
-#!desc=每分钟查一次 TestFlight 加入页，有空位立刻弹窗提醒，点通知跳加入页。想换别的 App：在下面填它的加入链接和 App 名字，点确定就行，不用重写。加入还得自己在 TestFlight 点。抢到后关掉或删掉本插件。
+#!name=TestFlight 空位监测
+#!desc=按设置的间隔查 TestFlight 加入页，有空位立刻弹窗提醒，点通知跳加入页。默认监视 Quantumult X；想换别的 App：在下面填它的加入链接和 App 名字，点确定就行，不用重写。加入还得自己在 TestFlight 点。抢到后关掉或删掉本插件。
 #!author=Tzj-123
 #!category=监测提醒
 #!tag=TestFlight,空位监测
