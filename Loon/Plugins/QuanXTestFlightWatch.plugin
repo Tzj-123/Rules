@@ -13,4 +13,4 @@ app_name = input,"Quantumult X",tag=App 名字,desc=要监视的 App 名字，�
 interval_min = input,"1",tag=监测间隔（分钟）,desc=每隔几分钟查一次，填 1 是每分钟查，填 5 是 5 分钟查一次
 
 [Script]
-cron "* * * * *" script-path=https://raw.githubusercontent.com/Tzj-123/Rules/main/Loon/Scripts/QuanXTestFlightWatch.js?v=3,tag=TestFlight空位监测,timeout=30,enable=true,argument=[{join_url},{app_name},{interval_min}]
+cron "* * * * *" script-path=https://raw.githubusercontent.com/Tzj-123/Rules/main/Loon/Scripts/QuanXTestFlightWatch.js?v=4,tag=TestFlight空位监测,timeout=30,enable=true,argument=[{join_url},{app_name},{interval_min}]
